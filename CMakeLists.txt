@@ -50,31 +50,31 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # User C sources
     Core/Src/exhaust_temperature.c
+    Core/Src/n2k_storage.c
     MIDWARE/MAX31856/max31856.c
 
     # User C++ sources - Main application
     Core/Src/main.cpp
 
-    # --- Phase 2 (N2K): uncomment once CAN/NMEA2000 is wired into main.cpp ---
     # NMEA2000 library sources
-    # Core/Libs/NMEA2000-master/NMEA2000.cpp
-    # Core/Libs/NMEA2000-master/N2kMsg.cpp
-    # Core/Libs/NMEA2000-master/N2kMessages.cpp
-    # Core/Libs/NMEA2000-master/N2kStream.cpp
-    # Core/Libs/NMEA2000-master/N2kTimer.cpp
-    # Core/Libs/NMEA2000-master/N2kGroupFunction.cpp
-    # Core/Libs/NMEA2000-master/N2kGroupFunctionDefaultHandlers.cpp
-    # Core/Libs/NMEA2000-master/N2kDeviceList.cpp
-    # Core/Libs/NMEA2000-master/N2kMaretron.cpp
-    # Core/Libs/NMEA2000-master/Seasmart.cpp
+    Core/Libs/NMEA2000-master/NMEA2000.cpp
+    Core/Libs/NMEA2000-master/N2kMsg.cpp
+    Core/Libs/NMEA2000-master/N2kMessages.cpp
+    Core/Libs/NMEA2000-master/N2kStream.cpp
+    Core/Libs/NMEA2000-master/N2kTimer.cpp
+    Core/Libs/NMEA2000-master/N2kGroupFunction.cpp
+    Core/Libs/NMEA2000-master/N2kGroupFunctionDefaultHandlers.cpp
+    Core/Libs/NMEA2000-master/N2kDeviceList.cpp
+    Core/Libs/NMEA2000-master/N2kMaretron.cpp
+    Core/Libs/NMEA2000-master/Seasmart.cpp
 
     # NMEA2000 STM32 adapter
-    # Core/Libs/NMEA2000_STM32-master/NMEA2000_STM32.cpp
-    # Core/Libs/NMEA2000_STM32-master/N2kStream_STM32.cpp
+    Core/Libs/NMEA2000_STM32-master/NMEA2000_STM32.cpp
+    Core/Libs/NMEA2000_STM32-master/N2kStream_STM32.cpp
 
     # STM32 CAN driver
-    # Core/Libs/STM32_CAN-main/STM32_CAN.cpp
-    # Core/Libs/STM32_CAN-main/scheduler.cpp
+    Core/Libs/STM32_CAN-main/STM32_CAN.cpp
+    Core/Libs/STM32_CAN-main/scheduler.cpp
 )
 
 # Add include paths
@@ -83,10 +83,10 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Inc
     MIDWARE/MAX31856
 
-    # --- Phase 2 (N2K): uncomment alongside the sources above ---
-    # Core/Libs/NMEA2000-master
-    # Core/Libs/NMEA2000_STM32-master
-    # Core/Libs/STM32_CAN-main
+    # NMEA2000 library includes
+    Core/Libs/NMEA2000-master
+    Core/Libs/NMEA2000_STM32-master
+    Core/Libs/STM32_CAN-main
 )
 
 # Add project symbols (macros)
